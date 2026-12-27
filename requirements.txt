@@ -1,0 +1,9 @@
+streamlit
+langchain-groq
+langchain-core
+sqlalchemy
+pandas
+plotly
+sqlglot
+requests
+python-dotenv

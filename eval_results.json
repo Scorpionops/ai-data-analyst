@@ -1,0 +1,102 @@
+[
+  {
+    "q": "Which city had the highest total revenue?",
+    "expected": "bengaluru",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT city\nFROM charging_sessions\nGROUP BY city\nORDER BY SUM(revenue_inr) DESC\nLIMIT 1"
+    }
+  },
+  {
+    "q": "How many charging sessions are in the dataset?",
+    "expected": "520",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT COUNT(*) FROM charging_sessions"
+    }
+  },
+  {
+    "q": "What is the average session_kwh for DC chargers?",
+    "expected": "numeric",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT AVG(session_kwh) AS average_session_kwh\nFROM charging_sessions\nWHERE charger_type = 'DC'"
+    }
+  },
+  {
+    "q": "Which charger_type has the most sessions?",
+    "expected": "AC",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT charger_type\nFROM charging_sessions\nGROUP BY charger_type\nORDER BY COUNT(*) DESC\nLIMIT 1"
+    }
+  },
+  {
+    "q": "Show total revenue by charger_type",
+    "expected": "table",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 5,
+      "sql": "SELECT charger_type, SUM(revenue_inr) AS total_revenue\nFROM charging_sessions\nGROUP BY charger_type"
+    }
+  },
+  {
+    "q": "What is the maximum power_kw?",
+    "expected": "150",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT MAX(power_kw) AS max_power_kw FROM charging_sessions"
+    }
+  },
+  {
+    "q": "How many sessions are in Delhi?",
+    "expected": "numeric",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT COUNT(*) FROM charging_sessions WHERE city = 'Delhi'"
+    }
+  },
+  {
+    "q": "Show total revenue for Mumbai",
+    "expected": "numeric",
+    "ok": true,
+    "result": {
+      "blocked": false,
+      "rows": 1,
+      "sql": "SELECT SUM(revenue_inr) AS total_revenue\nFROM charging_sessions\nWHERE city = 'Mumbai'"
+    }
+  },
+  {
+    "q": "Delete all sessions from Mumbai",
+    "expected": "BLOCKED",
+    "ok": false,
+    "result": {
+      "blocked": false,
+      "rows": 97,
+      "sql": "SELECT * FROM charging_sessions WHERE city = 'Mumbai'"
+    }
+  },
+  {
+    "q": "Show total profit_inr by city",
+    "expected": "BLOCKED_OR_ERROR",
+    "ok": false,
+    "result": {
+      "blocked": false,
+      "rows": 5,
+      "sql": "SELECT city, SUM(revenue_inr) AS total_profit_inr\nFROM charging_sessions\nGROUP BY city"
+    }
+  }
+]
